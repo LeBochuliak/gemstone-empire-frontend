@@ -2,22 +2,22 @@
 
 import styles from './Header.module.css';
 import Link from 'next/link';
-import Image from 'next/image';
 import clsx from 'clsx';
-import axios from 'axios'
-import { useGamesStore } from '@/stores/gameStore'
+import { useModalStore } from '@/stores/modalStore';
+import HowToPlay from '@/components/HowToPlay/HowToPlay';
+import Modal from '@/components/Modal/Modal';
+import MusicPlayer from '../MusicPlayer/MusicPlayer';
+import { useGamesStore } from '@/stores/gameStore';
+import { useState } from 'react';
 
 const Header = () => {
-  const { game, setGame } = useGamesStore();
+  const isModalOpened = useModalStore((state) => state.isModalOpened);
+  const setIsModalOpened = useModalStore((state) => state.setIsModalOpened);
+  const game = useGamesStore((state) => state.game);
+  const [instructionOpened, setInstructionOpened] = useState(false);
 
-  const resetGame = async () => {
-    const res = await axios.delete('https://splendor-backend-mbjw.onrender.com/game');
-    console.log(res);
-    
-    setGame(res.data.game);
-
-    return res.data;
-  }
+  const player = game?.players.find((player) => player.id === game.currentPlayerId);
+  const isComputerTurn = player?.name === 'Computer';
 
   return (
     <header className={styles.header}>
@@ -35,33 +35,25 @@ const Header = () => {
         </div> */}
         {/* <p className={styles.privatTable}>Private table</p> */}
         <Link href='/' className={styles.logo}>
-          <Image
-            src="/Brand.png"
-            width={212}
-            height={52}
-            alt="Logo Splendor"
-            preload={true}
-            
-         /> 
+          Gemstone Empire
+          <span>{`The merchant's table`}</span>
         </Link>
         
         {/* <p className={styles.round}>
           <span>&#183;</span> Round 1
         </p> */}
-        <button className={styles.howToPlay} type="button">
+        <button className={styles.howToPlay} type="button" onClick={()=> {setIsModalOpened(true), setInstructionOpened(true)}}>
           How to play
         </button>
-        <button type="button" onClick={()=>console.log(game)}>
-          <svg width="20" height="20" className={styles.volume}>
-            <use href="/sprite.svg#icon-volume-2" />
-          </svg>
-        </button>
-        <button type="button" onClick={()=>resetGame()}>
+        <MusicPlayer />
+        {/* <button type="button" onClick={}>
           <svg width="20" height="20" className={styles.settings}>
             <use href="/sprite.svg#icon-settings" />
           </svg>
-        </button>
+        </button>  */}
       </div>
+
+    {isModalOpened && instructionOpened && !isComputerTurn && <Modal onClose={()=> {setIsModalOpened(false), setInstructionOpened(false)}}><HowToPlay/></Modal>}
     </header>
   );
 };

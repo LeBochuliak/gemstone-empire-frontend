@@ -21,7 +21,7 @@ export const useComputerStore = create<ComputerStore>()(
         set({ isComputer }),
     }),
     {
-      name: 'splendor-computer',
+      name: 'gemstone-empire-computer',
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         computerPlayerId: state.computerPlayerId,

@@ -8,6 +8,7 @@ import { useSelectedTokensStore } from '@/stores/selectedTokensStore';
 import { useComputerStore } from '@/stores/computerStore';
 import { useComputerTurn } from '@/hooks/useComputerTurn';
 import { useEffect } from 'react';
+import { useModalStore } from '@/stores/modalStore';
 
 
 const ReserveBtn = () => {
@@ -24,6 +25,8 @@ const ReserveBtn = () => {
     const { isActive } = useSelectedTokensStore();
     const computerPlayerId = useComputerStore((state) => state.computerPlayerId);
     const isComputer = useComputerStore((state) => state.isComputer);
+    const { isModalOpened } = useModalStore();
+    const  setIsModalOpened  = useModalStore((state) => state.setIsModalOpened);
 
 
     const isTokenSelected = Object.entries(isActive).some(([color, value]) => value === true);
@@ -32,14 +35,16 @@ const ReserveBtn = () => {
     const mutation = useMutation({
         mutationFn: async ({ cardId, level }: { cardId?: number; level?: string }) => {
             if (cardId) {
-                const { data } = await axios.patch<Game>('https://splendor-backend-mbjw.onrender.com/action/cards/reserveBoardCard', {'playerId': game?.currentPlayerId, 'cardId': cardId});
+                const { data } = await axios.patch<Game>('https://gemstone-empire-backend.onrender.com/action/cards/reserveBoardCard', {'playerId': game?.currentPlayerId, 'cardId': cardId});
                 return data;
             }
             if (level) {
-                const { data }  = await axios.patch<Game>('https://splendor-backend-mbjw.onrender.com/action/cards/reserveDeckCard', {'playerId': game?.currentPlayerId, 'level': level});
+                const { data }  = await axios.patch<Game>('https://gemstone-empire-backend.onrender.com/action/cards/reserveDeckCard', {'playerId': game?.currentPlayerId, 'level': level});
                 return data;
                 
             }
+            console.log('Mutate');
+            
             throw new Error('Either cardId or level must be provided');
         },
         onSuccess: (data) => {
@@ -71,14 +76,29 @@ const ReserveBtn = () => {
             game?.currentPlayerId === computerPlayerId &&
             player &&
             computerAction?.action === 'Reserve card' && 
-            !mutation.isPending
+            (computerAction?.cardId || computerAction?.level) && 
+            !mutation.isPending 
         ) {
-            mutation.mutate({
-                cardId: computerAction.cardId,
-                level: computerAction.level
+            
+            const timeout = setTimeout(() => {
+                mutation.mutate({
+                    cardId: computerAction.cardId,
+                    level: computerAction.level
+                });
+                setIsModalOpened(false);
+            }, 10000);
+
+            if(!isModalOpened) {
+                clearTimeout(timeout)
+                mutation.mutate({
+                    cardId: computerAction.cardId,
+                    level: computerAction.level
             });
+            }
+
+            return () => {clearTimeout(timeout)};
         }
-    }, [game?.currentPlayerId, computerPlayerId, player, computerAction, mutation]);
+    }, [game?.currentPlayerId, computerPlayerId, player, computerAction, mutation.isPending, isModalOpened]);
 
     const handleClick = () => {
         

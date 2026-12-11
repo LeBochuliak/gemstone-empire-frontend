@@ -8,6 +8,7 @@ import { useSelectedTokensStore } from '@/stores/selectedTokensStore'
 import { useComputerStore } from '@/stores/computerStore';
 import { useComputerTurn } from '@/hooks/useComputerTurn';
 import { useEffect } from 'react';
+import { useModalStore } from '@/stores/modalStore';
 
 
 const BuyCardBtn = () => {
@@ -22,6 +23,8 @@ const BuyCardBtn = () => {
     const { isActive } = useSelectedTokensStore();
     const computerPlayerId = useComputerStore((state) => state.computerPlayerId);
     const isComputer = useComputerStore((state) => state.isComputer);
+      const { isModalOpened } = useModalStore();
+      const  setIsModalOpened  = useModalStore((state) => state.setIsModalOpened);
 
     const isTokenSelected = Object.entries(isActive).some(([color, value]) => value === true);
     const player = game?.players.find((player) => player.id === game.currentPlayerId);
@@ -30,7 +33,7 @@ const BuyCardBtn = () => {
 
     const mutation = useMutation({
         mutationFn: async (cardId: number) => {
-            const { data } = await axios.patch<{ game: Game }>('https://splendor-backend-mbjw.onrender.com/action/cards/buyCard', {'playerId': game?.currentPlayerId, 'cardId': cardId});
+            const { data } = await axios.patch<{ game: Game }>('https://gemstone-empire-backend.onrender.com/action/cards/buyCard', {'playerId': game?.currentPlayerId, 'cardId': cardId});
 
             return {
                 game: data.game
@@ -79,11 +82,23 @@ const BuyCardBtn = () => {
           game?.currentPlayerId === computerPlayerId &&
           player &&
           computerAction?.action === 'Buy card' && 
-          !mutation.isPending
+          computerAction?.cardId &&
+          !mutation.isPending 
         ) {
-            mutation.mutate(computerAction.cardId || 0);
+
+            const timeout = setTimeout(() => {
+                mutation.mutate(computerAction.cardId || 0);
+                setIsModalOpened(false)
+            }, 10000);
+
+            if(!isModalOpened) {
+                clearTimeout(timeout)
+                mutation.mutate(computerAction.cardId || 0);
+            }
+
+            return () => {clearTimeout(timeout)};
         }
-    }, [game?.currentPlayerId, computerPlayerId, player, computerAction, mutation]);
+    }, [game?.currentPlayerId, computerPlayerId, player, computerAction, mutation.isPending, isModalOpened]);
 
     const handleClick = () => {
         mutation.mutate(cardId);

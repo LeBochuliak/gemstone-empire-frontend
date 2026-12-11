@@ -1,0 +1,126 @@
+.header {
+    display: flex;
+    margin-bottom: 20px;
+}
+.headerWrapper {
+    margin-left: 12px;
+}
+.description {
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 10px;
+    line-height: 140%;
+    letter-spacing: 0.18em;
+    color: var(--text-accent)
+}
+.title {
+    font-family: var(--font-cormorant-sans);
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 134%;
+}
+.actionContainer {
+    border: 1px solid #344044;
+    border-radius: 10px;
+    padding: 16px;
+    background: #101719;
+    margin-bottom: 20px;
+}
+.textAction {
+    font-weight: 600;
+    font-size: 10px;
+    line-height: 140%;
+    letter-spacing: 0.16em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+
+}
+.tokensList {
+    display: flex;
+    gap: 16px;
+}
+.tokensList li{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    border: 1px solid #29383c;
+    border-radius: 8px;
+    padding: 12px 8px;
+    width: 142px;
+    height: 104px;
+}
+.cardContainer {
+    display: flex;
+}
+.cardContainer img{
+    border: 1px solid #66563b;
+    border-radius: 7px;
+    width: 200px;
+    height: 120px;}
+.cardInfo {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: 16px;
+}
+.cardInfo svg {
+
+}
+.cardInfoText {
+    font-size: 13px;
+    width: 85%;
+    margin-left: 8px;
+}
+.cardInfoTextSecond {
+    font-size: 13px;
+    width: 100%;
+}
+.cardInfoTextThird {
+    font-size: 13px;
+    margin-right: 8px;
+}
+.cardsPrice {
+    display: flex;
+    gap: 8px;
+}
+.cardsPrice li {
+    display: flex;
+    gap: 4px;
+}
+.footer {
+    padding-top: 18px;
+    border-top: 1px solid #344044;
+    display: flex;
+    
+}
+.footer p{
+    font-weight: 600;
+    font-size: 10px;
+    line-height: 130%;
+    letter-spacing: 0.15em;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    text-transform: uppercase;
+}
+.footer p span{
+    font-family: var(--font-cormorant-sans);
+    font-weight: 600;
+    font-size: 23px;
+    line-height: 113%;
+    color: var(--text-primary);
+    text-transform: none;
+}
+.btn {
+    border-radius: 7px;
+    padding: 12px 22px;
+    background: #e7cb8c;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 143%;
+    color: #171c1b;
+    margin-left: auto;
+}

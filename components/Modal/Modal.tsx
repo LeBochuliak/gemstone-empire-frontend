@@ -3,6 +3,7 @@
 import { createPortal } from 'react-dom';
 import { useEffect } from 'react';
 import styles from './Modal.module.css';
+import { useModalStore } from '@/stores/modalStore';
 
 interface ModalProps {
   onClose: () => void;
@@ -10,6 +11,9 @@ interface ModalProps {
 }
 
 export default function Modal({ onClose, children }: ModalProps) {
+  const setIsModalOpened = useModalStore((state) => state.setIsModalOpened);
+  const setHowToPlayOpened = useModalStore((state) => state.setHowToPlayOpened);
+
   const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) {
       onClose();
@@ -23,14 +27,19 @@ export default function Modal({ onClose, children }: ModalProps) {
       }
     };
 
+    setIsModalOpened(true);
     document.addEventListener('keydown', handleKeyDown);
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
 
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
+      document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
+      // setHowToPlayOpened(false);
     };
   }, [onClose]);
+
 
   return createPortal(
     <div

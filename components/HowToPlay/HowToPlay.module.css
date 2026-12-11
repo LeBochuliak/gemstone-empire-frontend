@@ -1,0 +1,17 @@
+.rulesContainer {
+    display: flex;
+    flex-direction: column;
+}
+.text {
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    line-height: 140%;
+}
+.title {
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+.subtitle {
+    margin-bottom: 8px;
+    margin-top: 16px;
+}

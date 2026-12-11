@@ -11,7 +11,8 @@ import type { Game } from '@/types/game';
 import { useActionStore } from '@/stores/actionStore';
 import { useCardStore } from '@/stores/cardStore';
 import { useComputerStore } from '@/stores/computerStore';
-import { useComputerTurn } from '@/hooks/useComputerTurn'
+import { useComputerTurn } from '@/hooks/useComputerTurn';
+import { useModalStore } from '@/stores/modalStore';
 
 
 const TokenBank = () => {
@@ -31,7 +32,9 @@ const TokenBank = () => {
   const isTierSelected = useCardStore((state) => state.isTierSelected);
   const computerPlayerId = useComputerStore((state) => state.computerPlayerId);
   const isComputer = useComputerStore((state) => state.isComputer);
-
+  const { isModalOpened } = useModalStore();
+  const  setIsModalOpened  = useModalStore((state) => state.setIsModalOpened);
+ 
   useEffect(() => {
     resetSelectedTokens();
   }, [resetSelectedTokens]);
@@ -160,7 +163,7 @@ const TokenBank = () => {
 
   const mutation = useMutation({
         mutationFn: async (selectedColorsArray: string[]) => {
-            const GameRes = await axios.patch<Game>('https://splendor-backend-mbjw.onrender.com/action/tokens/takeTokens', {'playerId': game?.currentPlayerId, 'tokens': selectedColorsArray});
+            const GameRes = await axios.patch<Game>('https://gemstone-empire-backend.onrender.com/action/tokens/takeTokens', {'playerId': game?.currentPlayerId, 'tokens': selectedColorsArray});
             
             return {
             game: GameRes.data
@@ -211,13 +214,33 @@ const TokenBank = () => {
     if (
       game?.currentPlayerId === computerPlayerId &&
       player &&
-      computerAction?.action === 'Take tokens' && 
+      computerAction &&
+      computerAction.action === 'Take tokens' &&
       computerAction.tokens &&
-      !mutation.isPending
+      !mutation.isPending 
     ) {
-          mutation.mutate(computerAction.tokens || []);
+      
+      const timeout = setTimeout(() => {
+        mutation.mutate(computerAction.tokens as string[]);
+        setIsModalOpened(false);
+      }, 10000);
+
+      if(!isModalOpened) {
+        clearTimeout(timeout)
+        mutation.mutate(computerAction.tokens as string[]);
+      }
+
+      return () => {clearTimeout(timeout)};
     }
-  }, [game?.currentPlayerId, computerPlayerId, player, computerAction, mutation]);
+    }, [
+    game?.currentPlayerId,
+    computerPlayerId,
+    player,
+    computerAction,
+    mutation.isPending,
+    mutation.mutate,
+    isModalOpened
+  ]);
 
     const handleConfirm = () => {
       const hasFewTokens = totalAvailableGems < 3;
@@ -249,10 +272,11 @@ const TokenBank = () => {
         }
         resetSelectedTokens();
     }
+
+
   return (
     <div className={styles.tokenBankContainer}>
-      <h2 className="sectionLabel">Token bank</h2>
-      {/* <p className="textInstruction">Select gems to add to your collection.</p> */}
+      <h2 className="sectionLabel">{`Gem's bank`}</h2>
       <ul>
         <li className={styles.gemsWrapper}>
           <button type='button' onClick={handleClick} data-color="white">

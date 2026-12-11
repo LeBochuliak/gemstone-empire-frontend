@@ -18,10 +18,12 @@ import { useGamesStore } from '@/stores/gameStore';
 import { useComputerStore } from '@/stores/computerStore';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import ComputerAction from '@/components/ComputerAction/ComputerAction'
 
 
 export default function GameTable() {
   const setIsModalOpened = useModalStore((state) => state.setIsModalOpened);
+  const isModalOpened = useModalStore((state) => state.isModalOpened);
   const { isComputer, computerPlayerId} = useComputerStore();
   const setComputerPlayerId = useComputerStore((state) => state.setComputerPlayerId);
   const game = useGamesStore((state) => state.game);
@@ -29,7 +31,8 @@ export default function GameTable() {
   const router = useRouter();
 
   const player = game?.players.find((player) => player.id === game.currentPlayerId);
-
+  const isComputerTurn = player?.name === 'Computer';
+  
   useEffect(() => {
     const hydrate = async () => {
       await useGamesStore.persist.rehydrate();
@@ -54,13 +57,20 @@ export default function GameTable() {
     }
   }, [isComputer, game, setComputerPlayerId, computerPlayerId, player]);
 
+  useEffect(() => {
+    if (isComputerTurn && game && player) {
+      setIsModalOpened(true);
+    }
+  }, [isComputerTurn, game, player, setIsModalOpened]);
+  
   if (!hydrated || game?.players.length !== 2) {
     return null;
   }
 
+  
 
   return (
-    <main>
+    <main className={`${isComputerTurn ? 'game-board disabled' : 'game-board'} main`}>
     <div className="container">
       <TokenBank/>
       <div className='cardsWrapper'>
@@ -81,7 +91,8 @@ export default function GameTable() {
         <YourReservedCards />
       </div>
     </div>
-    {((player?.totalTokens ?? 0) > 10) && <Modal onClose={()=> setIsModalOpened(false)}><ReturnTokens/></Modal>}
+    {isComputerTurn && isModalOpened && <Modal onClose={()=> setIsModalOpened(false)}><ComputerAction/></Modal>}
+    {((player?.totalTokens ?? 0) > 10) && !isComputerTurn && <Modal onClose={()=> setIsModalOpened(false)}><ReturnTokens/></Modal>}
     {game?.finalRound && game?.winner && <Modal onClose={()=> setIsModalOpened(false)}><Winner winner={game.winner} points={game.winner.points}/></Modal>}
     </main>
   );

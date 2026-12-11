@@ -12,7 +12,7 @@ const AddPlayerForm =  ({ onClose } : AddPlayerFormProps)=> {
 
     const mutation = useMutation({
         mutationFn: async (newPlayers: string[] )  => {
-            const res = await axios.post('https://splendor-backend-mbjw.onrender.com/players', { players: newPlayers });
+            const res = await axios.post('https://gemstone-empire-backend.onrender.com/players', { players: newPlayers });
             return res.data;
         },
         onSuccess: (data) => {

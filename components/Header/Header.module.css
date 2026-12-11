@@ -31,9 +31,20 @@
     text-transform: uppercase;
 }
 .logo {
-    width: 200px;
-    height: 42px;
     margin: 0 auto;
+    color: var(--text-accent);
+    font-family: var(--font-cormorant-sans);
+    font-size: 36px;
+    font-weight: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 4px;
+}
+.logo span {
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 12px;
 }
 .round {
     color: var(--text-primary);

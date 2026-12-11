@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Splendor',
+  title: 'Gemstone Empire',
   description: 'Board game',
 };
 

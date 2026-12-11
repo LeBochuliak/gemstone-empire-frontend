@@ -29,7 +29,7 @@ const Opponent = () => {
                 <li className={styles.black}><svg width='18' height='18' className='gem--black'><use href='/sprite.svg#icon-Gemstone'/></svg><p>{opponent?.tokens.black ?? 0}</p></li>
                 <li className={styles.gold}><svg width='18' height='18' className='gem--gold'><use href='/sprite.svg#icon-Gemstone'/></svg><p>{opponent?.tokens.gold ?? 0}</p></li>
             </ul>
-            <p className={styles.reservedCards}>{`${opponent?.reservedCards.length ?? 0} reserved card · ${opponent?.totalTokens ?? 0} / 10 tokens`}</p>
+            <p className={styles.reservedCards}>{`${opponent?.reservedCards.length ?? 0} reserved card · ${opponent?.totalTokens ?? 0} / 10 gems`}</p>
             
             <ul className={styles.opponentBonuses}>
                 <li className={styles.text}>Bonuses</li>

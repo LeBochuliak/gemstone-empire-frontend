@@ -24,7 +24,7 @@ export const useGamesStore = create<GamesStore>()(
         })),
     }),
     {
-      name: 'splendor-game',
+      name: 'gemstone-empire-game',
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         game: state.game,

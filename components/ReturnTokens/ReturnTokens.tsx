@@ -9,7 +9,8 @@ import axios from 'axios';
 import type { Game } from '@/types/game';
 import { useActionStore } from '@/stores/actionStore';
 import { useComputerStore } from '@/stores/computerStore';
-import { useComputerTurn } from '@/hooks/useComputerTurn'
+import { useComputerTurn } from '@/hooks/useComputerTurn';
+import { useModalStore } from '@/stores/modalStore';
 
 const ReturnTokens = () => {
     const { game } = useGamesStore();
@@ -21,6 +22,8 @@ const ReturnTokens = () => {
     const addAction = useActionStore(state => state.addAction);
     const computerPlayerId = useComputerStore((state) => state.computerPlayerId);
     const isComputer = useComputerStore((state) => state.isComputer);
+    const { isModalOpened } = useModalStore();
+    const  setIsModalOpened  = useModalStore((state) => state.setIsModalOpened);
 
 
     const player = game?.players.find((player) => player.id === game.currentPlayerId);
@@ -46,7 +49,7 @@ const ReturnTokens = () => {
     
     const mutation = useMutation({
         mutationFn: async (tokens: Token[]) => {
-            const res = await axios.patch<Game>('https://splendor-backend-mbjw.onrender.com/action/tokens/returnTokens', {'playerId': game?.currentPlayerId, 'tokens': tokens});
+            const res = await axios.patch<Game>('https://gemstone-empire-backend.onrender.com/action/tokens/returnTokens', {'playerId': game?.currentPlayerId, 'tokens': tokens});
             
             return {
             game: res.data
@@ -82,11 +85,22 @@ const ReturnTokens = () => {
       player &&
       computerAction?.action === 'Return tokens' && 
       computerAction.tokens &&
-      !mutation.isPending
+      !mutation.isPending 
     ) {
-          mutation.mutate(computerAction.tokens || []);
+        const timeout = setTimeout(() => {
+            mutation.mutate(computerAction.tokens as Token[]);
+            setIsModalOpened(false)
+        }, 10000);
+
+        if(!isModalOpened) {
+            clearTimeout(timeout)
+            mutation.mutate(computerAction.tokens || []);
+        }
+        
+        return () => clearTimeout(timeout);
+          
     }
-  }, [game?.currentPlayerId, computerPlayerId, player, computerAction, mutation]);
+  }, [game?.currentPlayerId, computerPlayerId, player, computerAction, mutation, isModalOpened]);
     
 
     const handleConfirm = () => {

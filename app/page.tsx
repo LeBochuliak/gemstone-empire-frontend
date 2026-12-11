@@ -26,10 +26,10 @@ export default function Home() {
     mutationFn: async (newPlayers: string[]) => {
 
         const gameRes = await axios.post<Game>(
-            'https://splendor-backend-mbjw.onrender.com/game'
+            'https://gemstone-empire-backend.onrender.com/game'
         );
         const playersRes = await axios.post<Game>(
-            'https://splendor-backend-mbjw.onrender.com/players',
+            'https://gemstone-empire-backend.onrender.com/players',
             { players: newPlayers }
         );
        

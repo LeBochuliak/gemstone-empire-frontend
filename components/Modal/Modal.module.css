@@ -14,12 +14,13 @@
 
 .modal {
     background-color: var(--container);
-    padding: 64px;
+    padding: 52px;
     border-radius: 30px;
     max-width: 600px;
     width: 100%;
     position: relative;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 22px 64px 0 rgba(0, 0, 0, 0.58);
+    border: 1px solid #816a45;
 }
 
 .closeButton {

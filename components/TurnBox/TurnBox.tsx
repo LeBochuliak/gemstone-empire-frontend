@@ -37,7 +37,7 @@ const TurnBox = () => {
 
     const mutation = useMutation({
         mutationFn: async (selectedColorsArray: string[]) => {
-            const GameRes = await axios.patch<Game>('https://splendor-backend-mbjw.onrender.com/action/tokens/takeTokens', {'playerId': game?.currentPlayerId, 'tokens': selectedColorsArray});
+            const GameRes = await axios.patch<Game>('https://gemstone-empire-backend.onrender.com/action/tokens/takeTokens', {'playerId': game?.currentPlayerId, 'tokens': selectedColorsArray});
             
             return {
             game: GameRes.data
