@@ -212,34 +212,39 @@ const TokenBank = () => {
 
   useEffect(() => {
     if (
-      game?.currentPlayerId === computerPlayerId &&
-      player &&
-      computerAction &&
-      computerAction.action === 'Take tokens' &&
-      computerAction.tokens &&
-      !mutation.isPending 
+      game?.currentPlayerId !== computerPlayerId ||
+      !player ||
+      !computerAction ||
+      computerAction.action !== 'Take tokens' ||
+      !computerAction.tokens ||
+      mutation.isPending
     ) {
-      
-      const timeout = setTimeout(() => {
-        mutation.mutate(computerAction.tokens as string[]);
-        setIsModalOpened(false);
-      }, 10000);
-
-      if(!isModalOpened) {
-        clearTimeout(timeout)
-        mutation.mutate(computerAction.tokens as string[]);
-      }
-
-      return () => {clearTimeout(timeout)};
+      return;
     }
-    }, [
+
+    if (!isModalOpened) {
+      mutation.mutate(computerAction.tokens as Token[]);
+      console.log('Mutation modal false');
+      return;
+    }
+
+    const timeout = setTimeout(() => {
+      mutation.mutate(computerAction.tokens as Token[]);
+      console.log('Mutation modal timeout');
+    }, 10000);
+
+    
+    
+
+    return () => {console.log('Mutation timeout clear'); return clearTimeout(timeout)};
+
+  }, [
     game?.currentPlayerId,
     computerPlayerId,
     player,
     computerAction,
     mutation.isPending,
-    mutation.mutate,
-    isModalOpened
+    isModalOpened,
   ]);
 
     const handleConfirm = () => {

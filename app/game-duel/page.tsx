@@ -67,10 +67,9 @@ export default function GameTable() {
     return null;
   }
 
-  
 
   return (
-    <main className={`${isComputerTurn ? 'game-board disabled' : 'game-board'} main`}>
+    <main className={`${isComputerTurn && 'game-board disabled'} game-board`}>
     <div className="container">
       <TokenBank/>
       <div className='cardsWrapper'>

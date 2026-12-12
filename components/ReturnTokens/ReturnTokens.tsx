@@ -81,27 +81,35 @@ const ReturnTokens = () => {
 
   useEffect(() => {
     if (
-      game?.currentPlayerId === computerPlayerId &&
-      player &&
-      computerAction?.action === 'Return tokens' && 
-      computerAction.tokens &&
-      !mutation.isPending 
+      game?.currentPlayerId !== computerPlayerId ||
+      !player ||
+      !computerAction ||
+      computerAction.action !== 'Take tokens' ||
+      !computerAction.tokens ||
+      mutation.isPending
     ) {
-        const timeout = setTimeout(() => {
-            mutation.mutate(computerAction.tokens as Token[]);
-            setIsModalOpened(false)
-        }, 10000);
-
-        if(!isModalOpened) {
-            clearTimeout(timeout)
-            mutation.mutate(computerAction.tokens || []);
-        }
-        
-        return () => clearTimeout(timeout);
-          
+      return;
     }
-  }, [game?.currentPlayerId, computerPlayerId, player, computerAction, mutation, isModalOpened]);
-    
+
+    if (!isModalOpened) {
+      mutation.mutate(computerAction.tokens as Token[]);
+      return;
+    }
+
+    const timeout = setTimeout(() => {
+      mutation.mutate(computerAction.tokens as Token[]);
+    }, 10000);
+
+    return () => clearTimeout(timeout);
+
+  }, [
+    game?.currentPlayerId,
+    computerPlayerId,
+    player,
+    computerAction,
+    mutation.isPending,
+    isModalOpened,
+  ]);
 
     const handleConfirm = () => {
     if (selectedTokens.length === totalTokensToReturn) {

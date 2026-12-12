@@ -73,32 +73,40 @@ const ReserveBtn = () => {
 
     useEffect(() => {
         if (
-            game?.currentPlayerId === computerPlayerId &&
-            player &&
-            computerAction?.action === 'Reserve card' && 
-            (computerAction?.cardId || computerAction?.level) && 
-            !mutation.isPending 
+            game?.currentPlayerId !== computerPlayerId ||
+            !player ||
+            computerAction?.action !== 'Buy card' ||
+            !computerAction.cardId ||
+            mutation.isPending
         ) {
-            
-            const timeout = setTimeout(() => {
-                mutation.mutate({
+            return;
+        }
+
+        if (!isModalOpened) {
+            mutation.mutate({
                     cardId: computerAction.cardId,
                     level: computerAction.level
                 });
-                setIsModalOpened(false);
-            }, 10000);
+            return;
+        }
 
-            if(!isModalOpened) {
-                clearTimeout(timeout)
-                mutation.mutate({
+        const timeout = setTimeout(() => {
+            mutation.mutate({
                     cardId: computerAction.cardId,
                     level: computerAction.level
-            });
-            }
+                });
+        }, 10000);
 
-            return () => {clearTimeout(timeout)};
-        }
-    }, [game?.currentPlayerId, computerPlayerId, player, computerAction, mutation.isPending, isModalOpened]);
+        return () => clearTimeout(timeout);
+
+    }, [
+        game?.currentPlayerId,
+        computerPlayerId,
+        player,
+        computerAction,
+        mutation.isPending,
+        isModalOpened,
+    ]);
 
     const handleClick = () => {
         

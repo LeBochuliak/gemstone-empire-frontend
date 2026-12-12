@@ -12,7 +12,6 @@ interface ModalProps {
 
 export default function Modal({ onClose, children }: ModalProps) {
   const setIsModalOpened = useModalStore((state) => state.setIsModalOpened);
-  const setHowToPlayOpened = useModalStore((state) => state.setHowToPlayOpened);
 
   const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) {
@@ -28,6 +27,7 @@ export default function Modal({ onClose, children }: ModalProps) {
     };
 
     setIsModalOpened(true);
+
     document.addEventListener('keydown', handleKeyDown);
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
@@ -36,11 +36,9 @@ export default function Modal({ onClose, children }: ModalProps) {
       document.removeEventListener('keydown', handleKeyDown);
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
-      // setHowToPlayOpened(false);
     };
   }, [onClose]);
-
-
+  
   return createPortal(
     <div
       className={styles.backdrop}
