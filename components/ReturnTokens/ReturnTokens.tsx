@@ -22,7 +22,7 @@ const ReturnTokens = () => {
     const addAction = useActionStore(state => state.addAction);
     const computerPlayerId = useComputerStore((state) => state.computerPlayerId);
     const isComputer = useComputerStore((state) => state.isComputer);
-    const { isModalOpened } = useModalStore();
+    const isModalOpened  = useModalStore((state) => state.isModalOpened);
     const  setIsModalOpened  = useModalStore((state) => state.setIsModalOpened);
 
 
@@ -79,12 +79,13 @@ const ReturnTokens = () => {
 
     const computerAction = useComputerTurn({ game, isComputer, computerPlayerId});
 
+
   useEffect(() => {
     if (
       game?.currentPlayerId !== computerPlayerId ||
       !player ||
       !computerAction ||
-      computerAction.action !== 'Take tokens' ||
+      computerAction.action !== 'Return tokens' ||
       !computerAction.tokens ||
       mutation.isPending
     ) {
@@ -100,7 +101,8 @@ const ReturnTokens = () => {
       mutation.mutate(computerAction.tokens as Token[]);
     }, 10000);
 
-    return () => clearTimeout(timeout);
+    
+    return () => { return clearTimeout(timeout)};
 
   }, [
     game?.currentPlayerId,

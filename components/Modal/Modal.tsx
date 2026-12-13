@@ -26,8 +26,6 @@ export default function Modal({ onClose, children }: ModalProps) {
       }
     };
 
-    setIsModalOpened(true);
-
     document.addEventListener('keydown', handleKeyDown);
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';

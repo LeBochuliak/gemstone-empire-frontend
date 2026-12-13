@@ -16,7 +16,7 @@ const AddPlayerForm =  ({ onClose } : AddPlayerFormProps)=> {
             return res.data;
         },
         onSuccess: (data) => {
-            console.log("Player added successfully", data);
+            
             onClose();
         },
 

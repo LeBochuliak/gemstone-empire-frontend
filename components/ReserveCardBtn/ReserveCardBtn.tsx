@@ -25,7 +25,7 @@ const ReserveBtn = () => {
     const { isActive } = useSelectedTokensStore();
     const computerPlayerId = useComputerStore((state) => state.computerPlayerId);
     const isComputer = useComputerStore((state) => state.isComputer);
-    const { isModalOpened } = useModalStore();
+    const isModalOpened  = useModalStore((state) => state.isModalOpened);
     const  setIsModalOpened  = useModalStore((state) => state.setIsModalOpened);
 
 
@@ -43,7 +43,6 @@ const ReserveBtn = () => {
                 return data;
                 
             }
-            console.log('Mutate');
             
             throw new Error('Either cardId or level must be provided');
         },
@@ -75,7 +74,7 @@ const ReserveBtn = () => {
         if (
             game?.currentPlayerId !== computerPlayerId ||
             !player ||
-            computerAction?.action !== 'Buy card' ||
+            computerAction?.action !== 'Reserve card' ||
             !computerAction.cardId ||
             mutation.isPending
         ) {
@@ -97,7 +96,8 @@ const ReserveBtn = () => {
                 });
         }, 10000);
 
-        return () => clearTimeout(timeout);
+        
+    return () => { return clearTimeout(timeout)};
 
     }, [
         game?.currentPlayerId,

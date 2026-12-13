@@ -32,7 +32,7 @@ const TokenBank = () => {
   const isTierSelected = useCardStore((state) => state.isTierSelected);
   const computerPlayerId = useComputerStore((state) => state.computerPlayerId);
   const isComputer = useComputerStore((state) => state.isComputer);
-  const { isModalOpened } = useModalStore();
+  const isModalOpened  = useModalStore((state) => state.isModalOpened);
   const  setIsModalOpened  = useModalStore((state) => state.setIsModalOpened);
  
   useEffect(() => {
@@ -209,7 +209,6 @@ const TokenBank = () => {
     })
 
 
-
   useEffect(() => {
     if (
       game?.currentPlayerId !== computerPlayerId ||
@@ -224,19 +223,14 @@ const TokenBank = () => {
 
     if (!isModalOpened) {
       mutation.mutate(computerAction.tokens as Token[]);
-      console.log('Mutation modal false');
       return;
     }
 
     const timeout = setTimeout(() => {
       mutation.mutate(computerAction.tokens as Token[]);
-      console.log('Mutation modal timeout');
     }, 10000);
 
-    
-    
-
-    return () => {console.log('Mutation timeout clear'); return clearTimeout(timeout)};
+    return () => clearTimeout(timeout);
 
   }, [
     game?.currentPlayerId,

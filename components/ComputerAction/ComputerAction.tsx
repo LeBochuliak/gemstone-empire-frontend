@@ -20,6 +20,11 @@ const ComputerAction = () => {
         if (!action || !game) return null;
         const levels: CardLevel[] = ['level1', 'level2', 'level3'];
 
+        const foundReservedCard = player?.reservedCards.find((c) => c.id === action.cardId);
+
+        if (foundReservedCard) return foundReservedCard;
+        
+        
         for (const level of levels) {
             const foundCard = [
                 ...game.cards[level].board,
@@ -30,11 +35,8 @@ const ComputerAction = () => {
         }
 
         return null;
-    }, [action, game]);
+    }, [action, game, player?.reservedCards]);
     
-    useEffect(() => {
-        setIsModalOpened(true);
-    },[setIsModalOpened])
 
     return (
         <>

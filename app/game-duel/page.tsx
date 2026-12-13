@@ -18,7 +18,8 @@ import { useGamesStore } from '@/stores/gameStore';
 import { useComputerStore } from '@/stores/computerStore';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import ComputerAction from '@/components/ComputerAction/ComputerAction'
+import ComputerAction from '@/components/ComputerAction/ComputerAction';
+import { useComputerTurn } from '@/hooks/useComputerTurn';
 
 
 export default function GameTable() {
@@ -48,25 +49,35 @@ export default function GameTable() {
     }
   }, [hydrated, game, router]);
 
+  
   useEffect(() => {
-    if (isComputer && game && player) {
-      const computer = game?.players.find((player) => player.name === 'Computer');
-      if (computer) {
-        setComputerPlayerId(computer.id);
-      }
+    if (!isComputer || !game?.players) return;
+
+    const computer = game.players.find(
+      (player) => player.name === 'Computer'
+    );
+
+    if (computer) {
+      setComputerPlayerId(computer.id);
     }
-  }, [isComputer, game, setComputerPlayerId, computerPlayerId, player]);
+  }, [isComputer, setComputerPlayerId, game?.players]);
 
   useEffect(() => {
-    if (isComputerTurn && game && player) {
+    if (game?.currentPlayerId === computerPlayerId) {
       setIsModalOpened(true);
+    } else {
+      setIsModalOpened(false);
     }
-  }, [isComputerTurn, game, player, setIsModalOpened]);
+}, [
+  game?.currentPlayerId,
+  computerPlayerId,
+  setIsModalOpened,
+]);
+
   
   if (!hydrated || game?.players.length !== 2) {
     return null;
-  }
-
+  } 
 
   return (
     <main className={`${isComputerTurn && 'game-board disabled'} game-board`}>

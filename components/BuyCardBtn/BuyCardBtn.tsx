@@ -23,8 +23,8 @@ const BuyCardBtn = () => {
     const { isActive } = useSelectedTokensStore();
     const computerPlayerId = useComputerStore((state) => state.computerPlayerId);
     const isComputer = useComputerStore((state) => state.isComputer);
-      const { isModalOpened } = useModalStore();
-      const  setIsModalOpened  = useModalStore((state) => state.setIsModalOpened);
+    const isModalOpened  = useModalStore((state) => state.isModalOpened);
+    const  setIsModalOpened  = useModalStore((state) => state.setIsModalOpened);
 
     const isTokenSelected = Object.entries(isActive).some(([color, value]) => value === true);
     const player = game?.players.find((player) => player.id === game.currentPlayerId);
@@ -76,7 +76,7 @@ const BuyCardBtn = () => {
     })
 
     const computerAction = useComputerTurn({ game, isComputer, computerPlayerId});
-    
+
     useEffect(() => {
         if (
             game?.currentPlayerId !== computerPlayerId ||
@@ -97,7 +97,8 @@ const BuyCardBtn = () => {
             mutation.mutate(computerAction.cardId!);
         }, 10000);
 
-        return () => clearTimeout(timeout);
+        
+    return () => { return clearTimeout(timeout)};
 
     }, [
         game?.currentPlayerId,

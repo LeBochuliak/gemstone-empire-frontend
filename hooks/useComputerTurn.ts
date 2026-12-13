@@ -22,8 +22,8 @@ export const useComputerTurn = ({
   return useMemo(() => {
     if (!isComputer || !game) return null;
 
-    const computer: Player | undefined = game.players.find(
-      (player) => player.name === 'Computer'
+    const computer = game.players.find(
+      (player) => player.id === computerPlayerId
     );
 
     if (
