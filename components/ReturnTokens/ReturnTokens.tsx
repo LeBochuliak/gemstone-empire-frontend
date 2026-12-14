@@ -23,11 +23,11 @@ const ReturnTokens = () => {
     const computerPlayerId = useComputerStore((state) => state.computerPlayerId);
     const isComputer = useComputerStore((state) => state.isComputer);
     const isModalOpened  = useModalStore((state) => state.isModalOpened);
-    const  setIsModalOpened  = useModalStore((state) => state.setIsModalOpened);
-
 
     const player = game?.players.find((player) => player.id === game.currentPlayerId);
 
+    const computerAction = useComputerTurn({ game, isComputer, computerPlayerId});
+    
     const handleClickSelect = (e: React.MouseEvent<HTMLButtonElement>) => {
         const color = e.currentTarget.dataset.color as Token | undefined;
         if (selectedTokens.length === totalTokensToReturn) return;
@@ -77,7 +77,6 @@ const ReturnTokens = () => {
 
     })
 
-    const computerAction = useComputerTurn({ game, isComputer, computerPlayerId});
 
 
   useEffect(() => {
@@ -91,26 +90,26 @@ const ReturnTokens = () => {
     ) {
       return;
     }
+    
 
-    if (!isModalOpened) {
-      mutation.mutate(computerAction.tokens as Token[]);
-      return;
-    }
+    // if (!isModalOpened) {
+    //   mutation.mutate(computerAction?.tokens as Token[]);
+    //   return;
+    // }
 
     const timeout = setTimeout(() => {
-      mutation.mutate(computerAction.tokens as Token[]);
-    }, 10000);
+      mutation.mutate(computerAction?.tokens as Token[]);
+    }, 3000);
 
-    
-    return () => { return clearTimeout(timeout)};
+    return () => clearTimeout(timeout);
 
   }, [
     game?.currentPlayerId,
     computerPlayerId,
     player,
     computerAction,
-    mutation.isPending,
     isModalOpened,
+    mutation.isPending
   ]);
 
     const handleConfirm = () => {
