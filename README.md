@@ -27,3 +27,5 @@ The game supports two-player local gameplay and a single-player mode against com
 ### Live Demo
 
 [Play Gemstone Empire](https://gemstone-empire-iota.vercel.app/)
+
+This is an independent fan-made project created for educational and portfolio purposes. It is not affiliated with or endorsed by the creators of Splendor.
