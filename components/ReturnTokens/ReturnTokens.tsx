@@ -99,7 +99,7 @@ const ReturnTokens = () => {
 
     const timeout = setTimeout(() => {
       mutation.mutate(computerAction?.tokens as Token[]);
-    }, 3000);
+    }, 2000);
 
     return () => clearTimeout(timeout);
 
