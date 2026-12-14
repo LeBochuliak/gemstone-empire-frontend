@@ -58,6 +58,7 @@ const ReserveBtn = () => {
             setIsCardSelected(false);
             setLevelSelected('');
             setCardId(0);
+
         },
         onError: (error) => {
             if (axios.isAxiosError(error)) {

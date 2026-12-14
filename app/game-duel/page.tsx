@@ -19,7 +19,6 @@ import { useComputerStore } from '@/stores/computerStore';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import ComputerAction from '@/components/ComputerAction/ComputerAction';
-import { useComputerTurn } from '@/hooks/useComputerTurn';
 
 
 export default function GameTable() {
@@ -31,8 +30,11 @@ export default function GameTable() {
   const [hydrated, setHydrated] = useState(false);
   const router = useRouter();
 
-  const player = game?.players.find((player) => player.id === game.currentPlayerId);
-  const isComputerTurn = player?.name === 'Computer';
+  const currentPlayer = game?.players.find((player) => player.id === game.currentPlayerId);
+  const computer = game?.players.find(
+      (player) => player.name === 'Computer'
+    );
+  const isComputerTurn = currentPlayer === computer;
   
   useEffect(() => {
     const hydrate = async () => {
@@ -53,26 +55,26 @@ export default function GameTable() {
   useEffect(() => {
     if (!isComputer || !game?.players) return;
 
-    const computer = game.players.find(
-      (player) => player.name === 'Computer'
-    );
-
     if (computer) {
       setComputerPlayerId(computer.id);
     }
-  }, [isComputer, setComputerPlayerId, game?.players]);
+
+  }, [isComputer, setComputerPlayerId, game?.players, computer]);
 
   useEffect(() => {
-    if (game?.currentPlayerId === computerPlayerId) {
-      setIsModalOpened(true);
-    } else {
-      setIsModalOpened(false);
-    }
-}, [
-  game?.currentPlayerId,
-  computerPlayerId,
-  setIsModalOpened,
-]);
+    
+    setIsModalOpened(true);
+    
+  }, [
+    game?.currentPlayerId,
+    computerPlayerId,
+    setIsModalOpened,
+    isComputerTurn,
+    isComputer ,
+    game?.players
+  ]);
+
+
 
   
   if (!hydrated || game?.players.length !== 2) {
@@ -102,7 +104,7 @@ export default function GameTable() {
       </div>
     </div>
     {isComputerTurn && isModalOpened && <Modal onClose={()=> setIsModalOpened(false)}><ComputerAction/></Modal>}
-    {((player?.totalTokens ?? 0) > 10) && !isComputerTurn && <Modal onClose={()=> setIsModalOpened(false)}><ReturnTokens/></Modal>}
+    {((currentPlayer?.totalTokens ?? 0) > 10) && !isComputerTurn && <Modal onClose={()=> setIsModalOpened(false)}><ReturnTokens/></Modal>}
     {game?.finalRound && game?.winner && <Modal onClose={()=> setIsModalOpened(false)}><Winner winner={game.winner} points={game.winner.points}/></Modal>}
     </main>
   );

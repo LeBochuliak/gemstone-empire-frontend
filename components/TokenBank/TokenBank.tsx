@@ -193,6 +193,7 @@ const TokenBank = () => {
             });
             setGame(data.game);
             resetSelectedTokens();
+
         },
         onError: (error, variables, context) => {
             if (axios.isAxiosError(error)) {
