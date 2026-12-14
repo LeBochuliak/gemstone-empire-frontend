@@ -109,7 +109,7 @@ const ComputerAction = () => {
                                     <div className={styles.cardInfo}>
                                         <svg width='20' height='20' className={`gem--gold`}><use href='/sprite.svg#icon-Gemstone'/></svg>
                                         <p className={styles.cardInfoTextSecond}>+1 Gold joker</p>
-                                        <p className={styles.cardInfoTextSecond}>{`${(player?.reservedCards.length ?? 0) } of 3 reserve slots filled`}</p>
+                                        <p className={styles.cardInfoTextSecond}>{`${(player?.reservedCards.length ?? 0) + 1 } of 3 reserve slots filled`}</p>
                                         
                                     </div>
                                 </div>}
