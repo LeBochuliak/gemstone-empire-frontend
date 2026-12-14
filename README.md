@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gemstone Empire
 
-## Getting Started
+Gemstone Empire is a web-based turn-based strategy game inspired by gem-trading and engine-building board games. Players compete to build the most prestigious merchant empire by collecting resources, purchasing development cards, and attracting noble patrons.
 
-First, run the development server:
+The game supports two-player local gameplay and a single-player mode against computer-controlled opponents.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Turn-based gameplay** – take turns collecting resources, purchasing cards, and developing your strategy.
+- **AI opponent** – play against a computer-controlled player with automated decision-making.
+- **Resource management** – collect and manage different types of gems and gold tokens.
+- **Development cards** – purchase cards across three levels to build your resource engine.
+- **Noble patrons** – attract nobles and earn additional prestige points.
+- **Real-time game state synchronization** – communicate with the backend API to manage game sessions and player actions.
+- **Interactive UI** – game board, player panels, resource management, modals, and action feedback.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js
+- React
+- TypeScript
+- Zustand – global state management
+- TanStack Query – server state management and data fetching
+- Axios – HTTP requests and API integration
+- CSS – custom styling
 
-## Learn More
+### Live Demo
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Play Gemstone Empire](https://gemstone-empire-iota.vercel.app/)
