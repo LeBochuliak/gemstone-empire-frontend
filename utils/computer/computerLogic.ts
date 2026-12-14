@@ -97,7 +97,7 @@ const getLevelBonus = (
 
 const getBuyingScore = (totalNeeded: number): number => {
   const scores: Record<number, number> = {
-    0: 10,
+    0: 70,
     1: 40,
     2: 30,
     3: 15,
