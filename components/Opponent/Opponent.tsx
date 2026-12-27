@@ -11,7 +11,7 @@ const Opponent = () => {
     return (
         <div className={styles.opponentContainer}>
             <div className={styles.headWrapper}>
-                <Image src='/opponentPortrait.png' width={44} height={44} alt='Portrait'/>
+                <Image src='/OpponentPortrait.png' width={44} height={44} alt='Portrait'/>
                 <div className={styles.opponentInfo}>
                     <p className={styles.name}>{opponent?.name}</p>
                     <p className={styles.cards}>{`${opponent?.developmentCards.length ?? 0} developments · ${opponent?.nobles.length ?? 0} patrons`}</p>            

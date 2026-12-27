@@ -3,6 +3,7 @@ import { Cormorant, Inter } from 'next/font/google';
 import './globals.css';
 import TanStackProvider from "@/components/TanStackProvider/TanStackProvider";
 import Header from '@/components/Header/Header';
+import { Bounce, ToastContainer } from 'react-toastify';
 
 const interSans = Inter({
   variable: '--font-inter-sans',
@@ -29,6 +30,19 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <TanStackProvider>
           <Header />
           {children}
+          <ToastContainer
+            position="bottom-center"
+            autoClose={5000}
+            hideProgressBar={false}
+            newestOnTop={false}
+            closeOnClick
+            rtl={false}
+            pauseOnFocusLoss
+            draggable
+            pauseOnHover
+            theme="dark"
+            transition={Bounce}
+          />
         </TanStackProvider>
       </body>
     </html>

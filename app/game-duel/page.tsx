@@ -22,6 +22,7 @@ import ComputerAction from '@/components/ComputerAction/ComputerAction';
 
 
 export default function GameTable() {
+  
   const setIsModalOpened = useModalStore((state) => state.setIsModalOpened);
   const isModalOpened = useModalStore((state) => state.isModalOpened);
   const { isComputer, computerPlayerId} = useComputerStore();
@@ -75,8 +76,6 @@ export default function GameTable() {
   ]);
 
 
-
-  
   if (!hydrated || game?.players.length !== 2) {
     return null;
   } 

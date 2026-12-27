@@ -137,7 +137,7 @@ const DevelopmentCards = () => {
                         {(game) ? 
                             game.cards.level2.board.map((card)=> {
                                 return <li key={card.id} className={`${styles.card} ${(cardId === card.id) && styles.selectedCard} ${canBuy({game, cardPrice: card.price}) ? styles.availableCard : ''}`} style={{
-                                    backgroundImage: `url("/cards/${card.id}.jpg")`}}>
+                                    backgroundImage: `url("/cards/${card.id}.webp")`}}>
                                         <button className={styles.cardBtn} onClick={handleClick} type='button' data-id={card.id} data-points={card.points}>
                                         <p className={styles.cardsPoints}>
                                             <svg width='13' height='13'><use href='sprite.svg#icon-crown'/></svg>{card.points}</p>
