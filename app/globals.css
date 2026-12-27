@@ -8,6 +8,20 @@
   --text-primary: #f0e9da;
   --text-secondary: #a0aaa8;
   --text-accent: #cfab68;
+
+  --page-scale: 1;
+}
+
+@media (max-width: 1599px) {
+  :root {
+    --page-scale: 0.9;
+  }
+}
+
+@media (max-width: 1439px) {
+  :root {
+    --page-scale: 0.8;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -28,6 +42,8 @@ body {
 }
 
 body {
+  zoom: var(--page-scale);
+  max-width: none;
   min-height: 100%;
   display: flex;
   flex-direction: column;
